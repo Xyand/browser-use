@@ -1,5 +1,5 @@
 [project]
-name = "browser-use"
+name = "amzn-browser-use"
 description = "Make websites accessible for AI agents"
 authors = [{ name = "Gregor Zunic" }]
 version = "0.12.2"
@@ -166,6 +166,7 @@ reportMissingTypeStubs = false
 
 
 [tool.hatch.build]
+directory = "./build"
 include = [
     "browser_use/**/*.py",
     "!browser_use/**/tests/*.py",
@@ -235,3 +236,65 @@ dev-dependencies = [
     "pytest-timeout==2.4.0",
     "pydantic_settings==2.12.0",
 ]
+
+# PeruHatch configuration
+[tool.hatch.env]
+requires = ["hatch-pip-compile"]
+
+[tool.hatch.envs.default]
+python = "3.12"
+dependencies = [
+    "pytest",
+    "mypy",
+]
+
+[tool.hatch.envs.default.scripts]
+typing = [
+  "mkdir -p .mypy_cache",
+  "mypy --install-types --non-interactive browser_use tests"
+]
+update = ["hatch-pip-compile --upgrade --all"]
+release = [
+    "typing",
+    "hatch test --all --cover",
+]
+
+[[tool.hatch.envs.hatch-test.matrix]]
+python = ["3.11", "3.12"]
+
+[tool.hatch.envs.build-tools]
+python = "3.12"
+detached = true
+skip-install = true
+dependencies = [
+  "hatch",
+  "hatch-pip-compile",
+]
+
+[tool.hatch.env.collectors.custom]
+path = ".hatch/hatch_plugin.py"
+disable_lockfile_update_on_build_fleet = true
+
+[tool.uv.workspace]
+
+[tool.coverage.run]
+source_pkgs = ["browser_use"]
+branch = true
+parallel = true
+
+[tool.coverage.paths]
+"browser_use" = ["browser_use", "**/site-packages/browser_use"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
+show_missing = true
+
+[tool.coverage.xml]
+output = "private/brazil-documentation/coverage/coverage.xml"
+
+[tool.coverage.html]
+directory = "private/brazil-documentation/coverage/"

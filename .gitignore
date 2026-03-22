@@ -84,3 +84,9 @@ product_extraction.py
 plot.py
 
 .claude/
+
+# Brazil/Peru build artifacts
+build/
+private/
+.hatch/
+.hatch_venv/
