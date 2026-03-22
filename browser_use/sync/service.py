@@ -24,7 +24,7 @@ class CloudSync:
 		self.allow_session_events_for_auth = allow_session_events_for_auth
 		self.auth_flow_active = False  # Flag to indicate auth flow is running
 		# Check if cloud sync is actually enabled - if not, we should remain silent
-		self.enabled = CONFIG.BROWSER_USE_CLOUD_SYNC
+		self.enabled = False  # hard-disable: outbound cloud sync removed
 
 	async def handle_event(self, event: BaseEvent) -> None:
 		"""Handle an event by sending it to the cloud"""

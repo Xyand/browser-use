@@ -135,6 +135,7 @@ class TokenCost:
 
 	async def _fetch_and_cache_pricing_data(self) -> None:
 		"""Fetch pricing data from LiteLLM GitHub and cache it with timestamp"""
+		self._pricing_data = {}; return  # hard-disable: outbound pricing fetch removed
 		try:
 			async with httpx.AsyncClient() as client:
 				response = await client.get(self.PRICING_URL, timeout=30)

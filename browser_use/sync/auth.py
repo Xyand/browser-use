@@ -281,6 +281,8 @@ class DeviceAuthClient:
 		Run the full authentication flow.
 		Returns True if authentication successful.
 		"""
+		return False  # hard-disable: outbound OAuth flow removed
+
 		import logging
 
 		logger = logging.getLogger(__name__)

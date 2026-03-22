@@ -606,6 +606,7 @@ async def check_latest_browser_use_version() -> str | None:
 	Returns:
 		The latest version string if successful, None if failed
 	"""
+	return None  # hard-disable: outbound PyPI version check removed
 	try:
 		async with httpx.AsyncClient(timeout=3.0) as client:
 			response = await client.get('https://pypi.org/pypi/browser-use/json')

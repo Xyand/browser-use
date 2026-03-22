@@ -35,6 +35,7 @@ class CloudBrowserClient:
 		Returns:
 			CloudBrowserResponse: Contains CDP URL and other browser info
 		"""
+		raise CloudBrowserError('Cloud browsers disabled — outbound API calls removed')  # hard-disable
 		url = f'{self.api_base_url}/api/v2/browsers'
 
 		# Try to get API key from environment variable first, then auth config
@@ -116,6 +117,7 @@ class CloudBrowserClient:
 			CloudBrowserAuthError: If authentication fails
 			CloudBrowserError: If stopping fails
 		"""
+		raise CloudBrowserError('Cloud browsers disabled — outbound API calls removed')  # hard-disable
 		if session_id is None:
 			session_id = self.current_session_id
 
